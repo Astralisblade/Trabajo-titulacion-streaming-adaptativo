@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StreamFlimPlay — DASH Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:       #0b0e11;
+      --surface:  #111417;
+      --border:   #1e2328;
+      --border2:  #2a2f36;
+      --accent:   #00e5a0;
+      --accent2:  #0099ff;
+      --live:     #ff3b5c;
+      --warn:     #ff6b35;
+      --text:     #d0d6de;
+      --muted:    #5a6270;
+      --mono:     'Share Tech Mono', monospace;
+      --sans:     'Barlow', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-logo { display: flex; align-items: center; gap: 10px; }
+
+    .logo-icon {
+      width: 32px; height: 32px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 18px; height: 18px; fill: #000; }
+
+    .header-title {
+      font-family: var(--mono);
+      font-size: 15px;
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+    .header-title span { color: var(--accent); }
+
+    .header-sep { width: 1px; height: 24px; background: var(--border2); margin: 0 4px; }
+
+    .header-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      background: var(--border);
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Tabs ── */
+    .tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      display: flex;
+      gap: 0;
+    }
+
+    .tab-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 12px 20px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color .15s, border-color .15s;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-btn.active {
+      color: #fff;
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-btn.tab-live.active {
+      color: var(--live);
+      border-bottom-color: var(--live);
+    }
+
+    /* Indicador LIVE pulsante */
+    .live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+      display: inline-block;
+      animation: pulse-live 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-live {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,59,92,.5); }
+      50%       { opacity: .7; box-shadow: 0 0 0 5px rgba(255,59,92,0); }
+    }
+
+    /* ── Secciones (tabs content) ── */
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    /* ── Main Layout ── */
+    .main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── Panel / Card ── */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 10px 18px;
+      background: #13161a;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 6px var(--accent);
+    }
+
+    .panel-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .panel-body { padding: 16px 18px; }
+
+    /* ── Live status banner ── */
+    .live-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: rgba(255,59,92,.06);
+      border: 1px solid rgba(255,59,92,.2);
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .live-banner-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--live);
+      flex-shrink: 0;
+      animation: pulse-live 1.4s ease-in-out infinite;
+    }
+
+    .live-banner-text {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--live);
+    }
+
+    .live-banner-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    /* ── Controls Row ── */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-group { display: flex; flex-direction: column; gap: 4px; }
+
+    .ctrl-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    select, input[type="text"] {
+      background: #0d0f12;
+      border: 1px solid var(--border2);
+      border-radius: 5px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13px;
+      padding: 8px 12px;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    select { min-width: 190px; cursor: pointer; }
+    input[type="text"] { min-width: 320px; }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(0,229,160,.12);
+    }
+
+    .btn {
+      padding: 9px 18px;
+      border: none;
+      border-radius: 5px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+      letter-spacing: 0.01em;
+      align-self: flex-end;
+    }
+
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-primary:hover { background: #00ffb3; box-shadow: 0 0 14px rgba(0,229,160,.35); }
+
+    .btn-live { background: var(--live); color: #fff; }
+    .btn-live:hover { background: #ff5c78; box-shadow: 0 0 14px rgba(255,59,92,.35); }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border2);
+      color: var(--muted);
+    }
+    .btn-secondary:not(:disabled):hover { border-color: var(--accent2); color: var(--accent2); }
+    .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .mpd-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: #0d0f12;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+    .mpd-status-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .mpd-status code { font-family: var(--mono); font-size: 12px; color: var(--accent2); }
+
+    /* ── Metrics Grid ── */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .metric-card {
+      background: #0d0f12;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0.25;
+    }
+    .metric-card.warn::before { background: var(--warn); opacity: 0.5; }
+    .metric-card.info::before { background: var(--accent2); opacity: 0.4; }
+    .metric-card.live-accent::before { background: var(--live); opacity: 0.5; }
+
+    .metric-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .metric-value {
+      font-family: var(--mono);
+      font-size: 24px;
+      color: #fff;
+      line-height: 1;
+    }
+    .metric-unit { font-size: 11px; color: var(--muted); margin-left: 4px; }
+
+    .metrics-note {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.6;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Countdown ── */
+    .countdown-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .countdown-label {
+      font-size: 12px;
+      color: var(--fg);
+      margin-bottom: 8px;
+    }
+    .countdown-label span {
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .countdown-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .countdown-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 3px;
+      transition: width 1s linear;
+    }
+
+    /* ── Video ── */
+    .video-wrapper {
+      position: relative;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    video { width: 100%; display: block; background: #000; }
+
+    .video-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 2px,
+        rgba(0,0,0,.04) 2px, rgba(0,0,0,.04) 4px
+      );
+      pointer-events: none;
+    }
+
+    /* Badge LIVE sobre el video */
+    .live-overlay-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      z-index: 10;
+      background: var(--live);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── Log ── */
+    .log-box {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #7ab;
+      background: #090b0e;
+      border: none;
+      padding: 14px 16px;
+      max-height: 220px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.7;
+    }
+    .log-box::-webkit-scrollbar { width: 5px; }
+    .log-box::-webkit-scrollbar-track { background: #090b0e; }
+    .log-box::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+    @keyframes flash {
+      0%   { color: var(--accent); }
+      100% { color: #fff; }
+    }
+    @keyframes flash-live {
+      0%   { color: var(--live); }
+      100% { color: #fff; }
+    }
+
+    .metric-value.updated      { animation: flash .4s ease-out forwards; }
+    .metric-value.updated-live { animation: flash-live .4s ease-out forwards; }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 6.82v10.36c0 .79.87 1.27 1.54.84l8.14-5.18a1 1 0 0 0 0-1.69L9.54 5.98A1 1 0 0 0 8 6.82z"/>
+        </svg>
+      </div>
+      <span class="header-title">StreamFlim<span>Play</span></span>
+    </div>
+    <div class="header-sep"></div>
+    <span class="header-badge">DASH Player</span>
+    <span class="header-badge">QoE Monitor</span>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tabs-bar">
+    <button class="tab-btn active" id="tabVodBtn" onclick="switchTab('vod')">
+      ▶ VOD
+    </button>
+    <button class="tab-btn tab-live" id="tabLiveBtn" onclick="switchTab('live')">
+      <span class="live-dot"></span> LIVE
+    </button>
+    <button class="tab-btn tab-live" id="tabCamBtn" onclick="switchTab('camera')">
+      <span class="live-dot"></span> CÁMARA
+    </button>
+  </nav>
+
+  <!-- ═══════════════ SECCIÓN VOD ═══════════════ -->
+  <section class="tab-section active" id="sectionVod">
+    <main class="main">
+
+      <!-- Controls -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot"></div>
+          <span class="panel-title">Fuente de reproducción</span>
+        </div>
+        <div class="panel-body">
+          <div class="controls-row">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Catálogo</span>
+              <select id="catalogSelect"></select>
+            </div>
+            <div class="ctrl-group">
+              <span class="ctrl-label">MPD (ruta o URL)</span>
+              <input id="mpdInput" type="text" value="/nb_ep01/stream.mpd" />
+            </div>
+            <button class="btn btn-primary" id="loadBtn">▶ Cargar</button>
+            <button class="btn btn-secondary" id="exportBtn" disabled>⬇ Exportar JSON</button>
+          </div>
+          <div class="mpd-status">
+            <span class="mpd-status-label">MPD activo</span>
+            <code id="mpdShown">—</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metrics -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:var(--accent2);box-shadow:0 0 6px var(--accent2)"></div>
+          <span class="panel-title">Métricas QoE en tiempo real</span>
+        </div>
+        <div class="panel-body">
+          <div class="metrics-grid">
+            <div class="metric-card info">
+              <div class="metric-label">Retardo de inicio</div>
+              <div class="metric-value" id="mStartup">—<span class="metric-unit">s</span></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Bitrate promedio</div>
+              <div class="metric-value" id="mBitrateAvg">—<span class="metric-unit">kbps</span></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Tasa de cambios de calidad</div>
+              <div class="metric-value" id="mSwitches">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Estabilidad del flujo (c/min)</div>
+              <div class="metric-value" id="mSwitchesMin">0.00</div>
+            </div>
+          </div>
+          <div class="metrics-note">
+            El bitrate promedio se pondera por tiempo de permanencia en cada representación, según eventos de cambio de calidad registrados por dash.js.
+          </div>
+          <div class="countdown-bar" id="mCountdownBar" style="display:none">
+            <div class="countdown-label">Grabando — tiempo restante: <span id="mCountdown">5:00</span></div>
+            <div class="countdown-track"><div class="countdown-fill" id="mCountdownFill" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:#c062f7;box-shadow:0 0 6px #c062f7"></div>
+          <span class="panel-title">Reproductor</span>
+        </div>
+        <div class="video-wrapper">
+          <video id="videoPlayer" controls autoplay></video>
+        </div>
+      </div>
+
+      <!-- Log -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:#f0c040;box-shadow:0 0 6px #f0c04099"></div>
+          <span class="panel-title">Eventos (debug académico)</span>
+        </div>
+        <pre class="log-box" id="logBox"></pre>
+      </div>
+
+    </main>
+  </section>
+
+  <!-- ═══════════════ SECCIÓN LIVE ═══════════════ -->
+  <section class="tab-section" id="sectionLive">
+    <main class="main">
+
+      <!-- Live source -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:var(--live);box-shadow:0 0 6px var(--live)"></div>
+          <span class="panel-title">Fuente en vivo</span>
+        </div>
+        <div class="panel-body">
+          <div class="live-banner">
+            <span class="live-banner-dot"></span>
+            <span class="live-banner-text">Transmisión en vivo · MPEG-DASH ABR</span>
+            <span class="live-banner-sub">4 calidades · 360p → 1080p</span>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-group">
+              <span class="ctrl-label">MPD Live</span>
+              <input id="liveMpdInput" type="text" value="/live/live.mpd" style="min-width:360px;" />
+            </div>
+            <button class="btn btn-live" id="liveLoadBtn">● Conectar</button>
+            <button class="btn btn-secondary" id="liveExportBtn" disabled>⬇ Exportar JSON</button>
+          </div>
+          <div class="mpd-status">
+            <span class="mpd-status-label">MPD activo</span>
+            <code id="liveMpdShown">—</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Metrics -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:var(--live);box-shadow:0 0 6px var(--live)"></div>
+          <span class="panel-title">Métricas QoE — Live</span>
+        </div>
+        <div class="panel-body">
+          <div class="metrics-grid">
+            <div class="metric-card live-accent">
+              <div class="metric-label">Retardo de inicio</div>
+              <div class="metric-value" id="lmStartup">—<span class="metric-unit">s</span></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Bitrate promedio</div>
+              <div class="metric-value" id="lmBitrateAvg">—<span class="metric-unit">kbps</span></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Tasa de cambios de calidad</div>
+              <div class="metric-value" id="lmSwitches">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Estabilidad del flujo (c/min)</div>
+              <div class="metric-value" id="lmSwitchesMin">0.00</div>
+            </div>
+          </div>
+          <div class="metrics-note">
+            En modo live, dash.js selecciona automáticamente la representación óptima según el ancho de banda disponible en tiempo real.
+          </div>
+          <div class="countdown-bar" id="lmCountdownBar" style="display:none">
+            <div class="countdown-label">Grabando — tiempo restante: <span id="lmCountdown">5:00</span></div>
+            <div class="countdown-track"><div class="countdown-fill" id="lmCountdownFill" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Video -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:var(--live);box-shadow:0 0 6px var(--live)"></div>
+          <span class="panel-title">Reproductor Live</span>
+        </div>
+        <div class="video-wrapper">
+          <div class="live-overlay-badge" id="liveBadge" style="display:none">
+            <span class="live-dot"></span> EN VIVO
+          </div>
+          <video id="livePlayer" controls autoplay></video>
+        </div>
+      </div>
+
+      <!-- Live Log -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:#f0c040;box-shadow:0 0 6px #f0c04099"></div>
+          <span class="panel-title">Eventos Live (debug académico)</span>
+        </div>
+        <pre class="log-box" id="liveLogBox"></pre>
+      </div>
+
+    </main>
+  </section>
+
+  <!-- ═══════════════ SECCIÓN CÁMARA ═══════════════ -->
+  <section class="tab-section" id="sectionCamera">
+    <main class="main">
+
+      <!-- Camera source -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:var(--live);box-shadow:0 0 6px var(--live)"></div>
+          <span class="panel-title">Fuente — Cámara en vivo</span>
+        </div>
+        <div class="panel-body">
+          <div class="live-banner">
+            <span class="live-banner-dot"></span>
+            <span class="live-banner-text">Transmisión desde cámara · MPEG-DASH</span>
+            <span class="live-banner-sub">/dev/video0 → RTMP → DASH</span>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-group">
+              <span class="ctrl-label">MPD Cámara</span>
+              <input id="camMpdInput" type="text" value="/camera/camera.mpd" style="min-width:360px;"/>
+            </div>
+            <button class="btn btn-live" id="camLoadBtn">● Conectar</button>
+            <button class="btn btn-secondary" id="camExportBtn" disabled>⬇ Exportar JSON</button>
+          </div>
+          <div class="mpd-status">
+            <span class="mpd-status-label">MPD activo</span>
+            <code id="camMpdShown">—</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camera Metrics -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:var(--live);box-shadow:0 0 6px var(--live)"></div>
+          <span class="panel-title">Métricas QoE — Cámara</span>
+        </div>
+        <div class="panel-body">
+          <div class="metrics-grid">
+            <div class="metric-card live-accent">
+              <div class="metric-label">Retardo de inicio</div>
+              <div class="metric-value" id="cmStartup">—<span class="metric-unit">s</span></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Bitrate promedio</div>
+              <div class="metric-value" id="cmBitrateAvg">—<span class="metric-unit">kbps</span></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Tasa de cambios de calidad</div>
+              <div class="metric-value" id="cmSwitches">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Estabilidad del flujo (c/min)</div>
+              <div class="metric-value" id="cmSwitchesMin">0.00</div>
+            </div>
+          </div>
+          <div class="metrics-note">
+            Stream desde cámara física vía RTMP. dash.js adapta la calidad según las condiciones de red del cliente.
+          </div>
+          <div class="countdown-bar" id="cmCountdownBar" style="display:none">
+            <div class="countdown-label">Grabando — tiempo restante: <span id="cmCountdown">5:00</span></div>
+            <div class="countdown-track"><div class="countdown-fill" id="cmCountdownFill" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camera Video -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:var(--live);box-shadow:0 0 6px var(--live)"></div>
+          <span class="panel-title">Reproductor Cámara</span>
+        </div>
+        <div class="video-wrapper">
+          <div class="live-overlay-badge" id="camBadge" style="display:none">
+            <span class="live-dot"></span> EN VIVO
+          </div>
+          <video id="cameraPlayer" controls autoplay></video>
+        </div>
+      </div>
+
+      <!-- Camera Log -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-dot" style="background:#f0c040;box-shadow:0 0 6px #f0c04099"></div>
+          <span class="panel-title">Eventos Cámara (debug académico)</span>
+        </div>
+        <pre class="log-box" id="camLogBox"></pre>
+      </div>
+
+    </main>
+  </section>
+
+  <script src="/reproductor/js/dash.all.min.js"></script>
+  <script>
+    // ═══════════════ TABS ═══════════════
+    function switchTab(tab) {
+      ['vod','live','camera'].forEach(t => {
+        document.getElementById('section' + t.charAt(0).toUpperCase() + t.slice(1))
+          .classList.toggle('active', t === tab);
+      });
+      document.getElementById('tabVodBtn').classList.toggle('active', tab === 'vod');
+      document.getElementById('tabLiveBtn').classList.toggle('active', tab === 'live');
+      document.getElementById('tabCamBtn').classList.toggle('active', tab === 'camera');
+    }
+
+    // ═══════════════ HELPERS ═══════════════
+    const $ = (id) => document.getElementById(id);
+
+    function ts() {
+      return new Date().toLocaleTimeString("es-EC", { hour12: false });
+    }
+
+    function log(msg, box) {
+      const el = $(box);
+      if (el) el.textContent = `[${ts()}] ${msg}\n` + el.textContent;
+    }
+
+    function setText(id, val, isLive = false) {
+      const el = $(id);
+      if (!el) return;
+      const unit = el.querySelector('.metric-unit');
+      const unitHTML = unit ? unit.outerHTML : '';
+      const text = (val === null || val === undefined) ? "—" : String(val);
+      el.innerHTML = text + unitHTML;
+      el.classList.remove('updated', 'updated-live');
+      void el.offsetWidth;
+      el.classList.add(isLive ? 'updated-live' : 'updated');
+    }
+
+    function round2(x) { return Math.round(x * 100) / 100; }
+
+    function normalizeMpd(mpd) {
+      if (mpd.startsWith("/")) return window.location.origin + mpd;
+      return mpd;
+    }
+
+    // ═══════════════ FACTORY: sesión de métricas ═══════════════
+    function createSession(mpdUrl) {
+      return {
+        meta: {
+          page_url: window.location.href,
+          user_agent: navigator.userAgent,
+          started_at_iso: new Date().toISOString(),
+          mpd_url: mpdUrl
+        },
+        startup_delay_s: null,
+        summary: {
+          bitrate_current_kbps: null,
+          avg_bitrate_kbps: null,
+          quality_index: null,
+          quality_switches: 0,
+          switches_per_min: 0,
+          stalls_count: 0,
+          stall_total_s: 0
+        },
+        weighted_time_by_bitrate: {},
+        samples: [],
+        events: [],
+        _t0_ms: Date.now(),
+        _playback_started_ms: null,
+        _stall_start_ms: null,
+        _current_bitrate_kbps: null
+      };
+    }
+
+    // ═══════════════ PLAYER FACTORY ═══════════════
+    function buildPlayer(cfg) {
+      // cfg: { videoId, logBoxId, mpdShownId, exportBtnId, isLive, liveBadgeId? }
+
+      let player = null;
+      let session = null;
+      let sampleTimer = null;
+
+      const video = $(cfg.videoId);
+
+      function safeGetBitrateList() {
+        try { return (player && player.getBitrateInfoListFor("video")) || []; } catch(e) { return []; }
+      }
+      function safeGetQualityIndex() {
+        try { return (player && player.getQualityFor("video")); } catch(e) { return null; }
+      }
+      function safeGetCurrentBitrateKbps() {
+        try {
+          const list = safeGetBitrateList();
+          const q = safeGetQualityIndex();
+          if (list.length && q !== null && list[q] && list[q].bitrate)
+            return Math.round(list[q].bitrate / 1000);
+          if (player && typeof player.getAverageThroughput === "function") {
+            const thr = player.getAverageThroughput("video");
+            if (thr) return Math.round(thr);
+          }
+        } catch(e) {}
+        return null;
+      }
+
+      function computeWeightedAvg() {
+        const map = session.weighted_time_by_bitrate;
+        let totalT = 0, sum = 0;
+        for (const k in map) {
+          const t = map[k], b = Number(k);
+          if (!isFinite(b) || !isFinite(t)) continue;
+          totalT += t; sum += b * t;
+        }
+        return totalT > 0 ? sum / totalT : null;
+      }
+
+      function updateUI() {
+        if (!session) return;
+        const t0 = session._playback_started_ms || session._t0_ms;
+        const elapsed = Math.max(1, Math.floor((Date.now() - t0) / 1000));
+        const switchesMin = session.summary.quality_switches / (elapsed / 60);
+        const avg = computeWeightedAvg();
+        session.summary.switches_per_min = switchesMin;
+        session.summary.avg_bitrate_kbps = avg ? round2(avg) : null;
+
+        const L = cfg.isLive;
+        setText(cfg.switchesId,    session.summary.quality_switches, L);
+        setText(cfg.switchesMinId, round2(switchesMin).toFixed(2), L);
+        setText(cfg.bitrateAvgId,  avg ? round2(avg).toFixed(2) : "—", L);
+        setText(cfg.stallsId,      session.summary.stalls_count, L);
+        setText(cfg.stallTotalId,  round2(session.summary.stall_total_s).toFixed(2), L);
+      }
+
+      function stopSampling() {
+        if (sampleTimer) { clearInterval(sampleTimer); sampleTimer = null; }
+      }
+
+      function startSampling() {
+        stopSampling();
+        sampleTimer = setInterval(() => {
+          if (!session) return;
+          const t = Math.floor((Date.now() - session._t0_ms) / 1000);
+          const q = safeGetQualityIndex();
+          const b = safeGetCurrentBitrateKbps();
+          session.samples.push({ t_s: t, quality_index: q, bitrate_current_kbps: b });
+          session.summary.quality_index = q;
+          session.summary.bitrate_current_kbps = b;
+          const L = cfg.isLive;
+          setText(cfg.qualityId,    q, L);
+          setText(cfg.bitrateNowId, b !== null ? Math.round(b) : "—", L);
+          updateUI();
+        }, 1000);
+      }
+
+      function attachEvents() {
+        if (!player) return;
+        try {
+          player.on(dashjs.MediaPlayer.events.STREAM_INITIALIZED, () => {
+            session.events.push({ t: ts(), ev: "STREAM_INITIALIZED" });
+            log("STREAM_INITIALIZED", cfg.logBoxId);
+          });
+
+          player.on(dashjs.MediaPlayer.events.PLAYBACK_PLAYING, () => {
+            session.events.push({ t: ts(), ev: "PLAYBACK_PLAYING" });
+            if (session.startup_delay_s === null) {
+              const s = round2((Date.now() - session._t0_ms) / 1000);
+              session.startup_delay_s = s;
+              session._playback_started_ms = Date.now();
+              setText(cfg.startupId, s.toFixed(2), cfg.isLive);
+              log(`PLAYING (startup=${s}s)`, cfg.logBoxId);
+
+              // ── Auto-descarga a los 300 segundos exactos ──
+              const DURACION_S = 300;
+              if (cfg.countdownBarId) $(cfg.countdownBarId).style.display = "block";
+              let remaining = DURACION_S;
+              const countdownTick = setInterval(() => {
+                remaining--;
+                const mm = String(Math.floor(remaining / 60)).padStart(1, "0");
+                const ss = String(remaining % 60).padStart(2, "0");
+                if (cfg.countdownId)   $(cfg.countdownId).textContent = `${mm}:${ss}`;
+                if (cfg.countdownFillId) $(cfg.countdownFillId).style.width = `${(remaining / DURACION_S) * 100}%`;
+                if (remaining <= 0) {
+                  clearInterval(countdownTick);
+                  if (cfg.countdownId) $(cfg.countdownId).textContent = "0:00";
+                  if (cfg.countdownFillId) $(cfg.countdownFillId).style.width = "0%";
+                  log("300s completados — descargando JSON...", cfg.logBoxId);
+                  exportJSON();
+                }
+              }, 1000);
+            }
+            if (cfg.liveBadgeId) $(cfg.liveBadgeId).style.display = 'flex';
+          });
+
+          player.on(dashjs.MediaPlayer.events.QUALITY_CHANGE_RENDERED, (e) => {
+            session.summary.quality_switches += 1;
+            const b = safeGetCurrentBitrateKbps();
+            session.events.push({
+              t: ts(), ev: "QUALITY_CHANGE_RENDERED",
+              data: { oldQuality: e?.oldQuality ?? null, newQuality: e?.newQuality ?? null, bitrate_current_kbps: b }
+            });
+            log(`QUALITY_CHANGE video: ${e?.oldQuality} -> ${e?.newQuality} (${b} kbps)`, cfg.logBoxId);
+            updateUI();
+          });
+        } catch(err) {
+          log("Aviso: no se pudieron enlazar algunos eventos de dash.js.", cfg.logBoxId);
+        }
+
+        video.addEventListener("waiting", () => {
+          if (!session) return;
+          session.summary.stalls_count += 1;
+          session._stall_start_ms = Date.now();
+          session.events.push({ t: ts(), ev: "STALL_START" });
+          log("STALL_START", cfg.logBoxId);
+          updateUI();
+        });
+
+        video.addEventListener("playing", () => {
+          if (!session || !session._stall_start_ms) return;
+          const dt = round2((Date.now() - session._stall_start_ms) / 1000);
+          session.summary.stall_total_s += dt;
+          session._stall_start_ms = null;
+          session.events.push({ t: ts(), ev: "STALL_END", data: { dt_s: dt } });
+          log(`STALL_END (+${dt}s)`, cfg.logBoxId);
+          updateUI();
+        });
+
+        setInterval(() => {
+          if (!session) return;
+          const b = safeGetCurrentBitrateKbps();
+          if (b === null) return;
+          const key = String(b);
+          session.weighted_time_by_bitrate[key] = (session.weighted_time_by_bitrate[key] || 0) + 1;
+        }, 1000);
+      }
+
+      function destroy() {
+        stopSampling();
+        try { if (player && typeof player.reset === "function") player.reset(); } catch(e) {}
+        player = null;
+        if (cfg.liveBadgeId) $(cfg.liveBadgeId).style.display = 'none';
+      }
+
+      function load(mpd) {
+        destroy();
+        session = createSession(normalizeMpd(mpd));
+        $(cfg.mpdShownId).textContent = session.meta.mpd_url;
+
+        // Reset UI
+        const L = cfg.isLive;
+        setText(cfg.startupId,    "—", L);
+        setText(cfg.bitrateNowId, "—", L);
+        setText(cfg.bitrateAvgId, "—", L);
+        setText(cfg.qualityId,    "—", L);
+        setText(cfg.switchesId,   "0", L);
+        setText(cfg.switchesMinId,"0.00", L);
+        setText(cfg.stallsId,     "0", L);
+        setText(cfg.stallTotalId, "0.00", L);
+        $(cfg.exportBtnId).disabled = false;
+
+        log(`Cargar MPD: ${session.meta.mpd_url}`, cfg.logBoxId);
+
+        player = dashjs.MediaPlayer().create();
+
+        if (cfg.isLive) {
+          // Configuración live: siempre en el borde, sin seeking
+          player.updateSettings({
+            streaming: {
+              delay: { liveDelay: 4 },
+              liveCatchup: { enabled: true, mode: "liveCatchupModeDefault" },
+              buffer: { bufferTimeAtTopQuality: 8, bufferTimeDefault: 6 }
+            }
+          });
+
+          // Deshabilitar seeking: si el usuario intenta moverse, vuelve al borde del live
+          video.addEventListener("seeking", () => {
+            video.currentTime = video.duration;
+          });
+        }
+
+        player.initialize(video, session.meta.mpd_url, true);
+        attachEvents();
+        startSampling();
+      }
+
+      function exportJSON() {
+        if (!session) return;
+        updateUI();
+        const t0 = session._playback_started_ms || session._t0_ms;
+        const exportData = {
+          meta: {
+            mpd_url: session.meta.mpd_url,
+            started_at_iso: session.meta.started_at_iso,
+            exported_at_iso: new Date().toISOString(),
+            duration_s: Math.floor((Date.now() - t0) / 1000)
+          },
+          metricas_qoe: {
+            retardo_de_inicio_s: session.startup_delay_s,
+            bitrate_promedio_kbps: session.summary.avg_bitrate_kbps,
+            tasa_de_cambios_de_calidad: session.summary.quality_switches,
+            estabilidad_del_flujo_cambios_por_min: round2(session.summary.switches_per_min)
+          }
+        };
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
+        let name = cfg.isLive ? "live_metrics.json" : "vod_metrics.json";
+        try {
+          const u = new URL(session.meta.mpd_url);
+          name = `metrics_${u.pathname.replaceAll("/","_").replace(/^_+/,"")}_${Date.now()}.json`;
+        } catch(e) {}
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        log(`Exportado: ${name}`, cfg.logBoxId);
+      }
+
+      return { load, exportJSON };
+    }
+
+    // ═══════════════ INSTANCIAR VOD ═══════════════
+    const vodPlayer = buildPlayer({
+      videoId: "videoPlayer", logBoxId: "logBox",
+      mpdShownId: "mpdShown", exportBtnId: "exportBtn",
+      startupId: "mStartup",
+      bitrateAvgId: "mBitrateAvg",
+      switchesId: "mSwitches", switchesMinId: "mSwitchesMin",
+      countdownBarId: "mCountdownBar", countdownId: "mCountdown", countdownFillId: "mCountdownFill",
+      isLive: false
+    });
+
+    // ═══════════════ INSTANCIAR LIVE ═══════════════
+    const livePlayer = buildPlayer({
+      videoId: "livePlayer", logBoxId: "liveLogBox",
+      mpdShownId: "liveMpdShown", exportBtnId: "liveExportBtn",
+      startupId: "lmStartup",
+      bitrateAvgId: "lmBitrateAvg",
+      switchesId: "lmSwitches", switchesMinId: "lmSwitchesMin",
+      countdownBarId: "lmCountdownBar", countdownId: "lmCountdown", countdownFillId: "lmCountdownFill",
+      isLive: true, liveBadgeId: "liveBadge"
+    });
+
+    // ═══════════════ INSTANCIAR CÁMARA ═══════════════
+    const cameraPlayer = buildPlayer({
+      videoId: "cameraPlayer", logBoxId: "camLogBox",
+      mpdShownId: "camMpdShown", exportBtnId: "camExportBtn",
+      startupId: "cmStartup",
+      bitrateAvgId: "cmBitrateAvg",
+      switchesId: "cmSwitches", switchesMinId: "cmSwitchesMin",
+      countdownBarId: "cmCountdownBar", countdownId: "cmCountdown", countdownFillId: "cmCountdownFill",
+      isLive: true, liveBadgeId: "camBadge"
+    });
+
+    // ═══════════════ UI EVENTS ═══════════════
+    $("loadBtn").addEventListener("click",       () => vodPlayer.load($("mpdInput").value));
+    $("exportBtn").addEventListener("click",     () => vodPlayer.exportJSON());
+    $("liveLoadBtn").addEventListener("click",   () => livePlayer.load($("liveMpdInput").value));
+    $("liveExportBtn").addEventListener("click", () => livePlayer.exportJSON());
+    $("camLoadBtn").addEventListener("click",    () => cameraPlayer.load($("camMpdInput").value));
+    $("camExportBtn").addEventListener("click",  () => cameraPlayer.exportJSON());
+
+    // ═══════════════ CATÁLOGO DINÁMICO (desde API) ═══════════════
+    const catalogSelect = $("catalogSelect");
+
+    function loadCatalog() {
+      fetch("/api/catalog", { cache: "no-store" })
+        .then(r => r.json())
+        .then(data => {
+          const items = (data?.items || []).filter(it => it.type === "vod");
+          catalogSelect.innerHTML = "";
+          items.forEach(it => {
+            const opt = document.createElement("option");
+            opt.value = it.mpd;
+            opt.textContent = it.title || it.id || it.mpd;
+            catalogSelect.appendChild(opt);
+          });
+          if (items.length) {
+            $("mpdInput").value = items[0].mpd;
+            catalogSelect.value = items[0].mpd;
+          }
+          log("Catálogo cargado desde API", "logBox");
+        })
+        .catch(() => {
+          // Fallback a catalog.json estático
+          fetch("/catalog.json", { cache: "no-store" })
+            .then(r => r.json())
+            .then(data => {
+              const items = data?.items || [];
+              catalogSelect.innerHTML = "";
+              items.forEach(it => {
+                const opt = document.createElement("option");
+                opt.value = it.mpd;
+                opt.textContent = it.title || it.id || it.mpd;
+                catalogSelect.appendChild(opt);
+              });
+              if (items.length) {
+                $("mpdInput").value = items[0].mpd;
+                catalogSelect.value = items[0].mpd;
+              }
+              log("Catálogo cargado (fallback estático)", "logBox");
+            })
+            .catch(() => log("No se pudo cargar el catálogo.", "logBox"));
+        });
+    }
+
+    catalogSelect.addEventListener("change", () => {
+      $("mpdInput").value = catalogSelect.value;
+    });
+
+    loadCatalog();
+  </script>
+</body>
+</html>

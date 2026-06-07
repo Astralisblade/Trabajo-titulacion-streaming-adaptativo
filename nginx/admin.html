@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>StreamFlimPlay — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #0b0e11;
+      --surface: #111417;
+      --border:  #1e2328;
+      --border2: #2a2f36;
+      --accent:  #00e5a0;
+      --accent2: #0099ff;
+      --live:    #ff3b5c;
+      --warn:    #ff6b35;
+      --text:    #d0d6de;
+      --muted:   #5a6270;
+      --mono:    'Share Tech Mono', monospace;
+      --sans:    'Barlow', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; min-height: 100vh; }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex; align-items: center; gap: 14px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo-icon {
+      width: 32px; height: 32px; background: var(--warn);
+      border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 18px; height: 18px; fill: #000; }
+    .header-title { font-family: var(--mono); font-size: 15px; color: #fff; letter-spacing: .04em; }
+    .header-title span { color: var(--warn); }
+    .header-sep { width: 1px; height: 24px; background: var(--border2); margin: 0 4px; }
+    .header-badge {
+      font-family: var(--mono); font-size: 10px; color: var(--muted);
+      background: var(--border); padding: 3px 8px; border-radius: 4px;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .header-link {
+      margin-left: auto; font-family: var(--mono); font-size: 11px;
+      color: var(--accent2); text-decoration: none; letter-spacing: .06em;
+    }
+    .header-link:hover { color: #fff; }
+
+    /* Layout */
+    .main { max-width: 1080px; margin: 0 auto; padding: 24px 28px 48px; display: flex; flex-direction: column; gap: 20px; }
+
+    /* Panel */
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .panel-header {
+      padding: 10px 18px; background: #13161a;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .panel-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+    .panel-title { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+    .panel-body { padding: 16px 18px; }
+
+    /* Status grid */
+    .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .status-grid { grid-template-columns: 1fr; } }
+    .status-card {
+      background: #0d0f12; border: 1px solid var(--border);
+      border-radius: 6px; padding: 14px 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+    .status-dot.on  { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .status-dot.live { background: var(--live); box-shadow: 0 0 8px var(--live); animation: pulse 1.4s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+    .status-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+    .status-value { font-family: var(--mono); font-size: 13px; color: #fff; margin-top: 2px; }
+
+    /* Controls row */
+    .ctrl-row { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+    .ctrl-group { display: flex; flex-direction: column; gap: 4px; }
+    .ctrl-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+    select, input[type="text"] {
+      background: #0d0f12; border: 1px solid var(--border2);
+      border-radius: 5px; color: var(--text);
+      font-family: var(--mono); font-size: 13px; padding: 8px 12px; outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    select { min-width: 200px; cursor: pointer; }
+    input[type="text"] { min-width: 240px; }
+    select:focus, input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(0,229,160,.12); }
+
+    /* Buttons */
+    .btn { padding: 9px 18px; border: none; border-radius: 5px; font-family: var(--sans); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s; letter-spacing: .01em; }
+    .btn-green  { background: var(--accent); color: #000; }
+    .btn-green:hover  { background: #00ffb3; box-shadow: 0 0 14px rgba(0,229,160,.35); }
+    .btn-red    { background: var(--live); color: #fff; }
+    .btn-red:hover    { background: #ff5c78; box-shadow: 0 0 14px rgba(255,59,92,.35); }
+    .btn-blue   { background: var(--accent2); color: #fff; }
+    .btn-blue:hover   { background: #33b3ff; box-shadow: 0 0 14px rgba(0,153,255,.35); }
+    .btn-ghost  { background: transparent; border: 1px solid var(--border2); color: var(--muted); }
+    .btn-ghost:hover  { border-color: var(--warn); color: var(--warn); }
+    .btn:disabled { opacity: .35; cursor: not-allowed; }
+
+    /* Upload zone */
+    .upload-zone {
+      border: 2px dashed var(--border2); border-radius: 8px;
+      padding: 32px; text-align: center; cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .upload-zone:hover, .upload-zone.drag { border-color: var(--accent); background: rgba(0,229,160,.04); }
+    .upload-zone input { display: none; }
+    .upload-icon { font-size: 32px; margin-bottom: 8px; }
+    .upload-text { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .upload-text span { color: var(--accent); }
+
+    /* Progress bar */
+    .progress-wrap { margin-top: 12px; display: none; }
+    .progress-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width .3s; border-radius: 2px; }
+    .progress-label { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    /* VOD table */
+    .vod-table { width: 100%; border-collapse: collapse; }
+    .vod-table th { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    .vod-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 13px; }
+    .vod-table tr:last-child td { border-bottom: none; }
+    .vod-table tr:hover td { background: rgba(255,255,255,.02); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    .badge-vod    { background: rgba(0,229,160,.1);  color: var(--accent); }
+    .badge-live   { background: rgba(255,59,92,.1);  color: var(--live); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 18px;
+      font-family: var(--mono); font-size: 13px; color: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,.4);
+      transform: translateY(80px); opacity: 0;
+      transition: transform .25s, opacity .25s;
+      z-index: 999; max-width: 340px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.ok   { border-left: 3px solid var(--accent); }
+    .toast.err  { border-left: 3px solid var(--live); }
+
+    /* Divider */
+    .divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+    /* Section label */
+    .section-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo-icon">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+  </div>
+  <span class="header-title">StreamFlim<span>Play</span> — Admin</span>
+  <div class="header-sep"></div>
+  <span class="header-badge">Panel de Control</span>
+  <a class="header-link" href="/reproductor/interfaz.html" target="_blank">← Ver interfaz</a>
+</header>
+
+<main class="main">
+
+  <!-- Estado del sistema -->
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-dot"></div>
+      <span class="panel-title">Estado del sistema</span>
+      <button class="btn btn-ghost" style="margin-left:auto;padding:4px 12px;font-size:11px;" onclick="loadStatus()">↺ Actualizar</button>
+    </div>
+    <div class="panel-body">
+      <div class="status-grid">
+        <div class="status-card">
+          <div class="status-dot" id="dotLiveFile"></div>
+          <div>
+            <div class="status-label">Live Archivo</div>
+            <div class="status-value" id="valLiveFile">Inactivo</div>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-dot" id="dotLiveCam"></div>
+          <div>
+            <div class="status-label">Live Cámara</div>
+            <div class="status-value" id="valLiveCam">Inactivo</div>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-dot on"></div>
+          <div>
+            <div class="status-label">Servidor HTTP</div>
+            <div class="status-value">Activo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subir video VOD -->
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-dot" style="background:var(--accent2);box-shadow:0 0 6px var(--accent2)"></div>
+      <span class="panel-title">Subir video VOD</span>
+    </div>
+    <div class="panel-body">
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" accept=".mp4" onchange="handleFile(this.files[0])">
+        <div class="upload-icon">📁</div>
+        <div class="upload-text">Arrastra un archivo MP4 aquí o <span>haz clic para seleccionar</span></div>
+      </div>
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel">Subiendo...</div>
+      </div>
+      <div class="divider"></div>
+      <div class="section-label">Publicar como VOD</div>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <span class="ctrl-label">Archivo subido</span>
+          <select id="vodFileSelect"><option value="">— Selecciona archivo —</option></select>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">Nombre del VOD</span>
+          <input type="text" id="vodRunName" placeholder="ej: pelicula_01"/>
+        </div>
+        <button class="btn btn-blue" onclick="buildVod()">⚙ Convertir a DASH</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gestión VOD -->
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-dot" style="background:#c062f7;box-shadow:0 0 6px #c062f7"></div>
+      <span class="panel-title">VODs publicados</span>
+      <button class="btn btn-ghost" style="margin-left:auto;padding:4px 12px;font-size:11px;" onclick="loadStatus()">↺ Actualizar</button>
+    </div>
+    <div class="panel-body" style="padding:0">
+      <table class="vod-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="vodTableBody">
+          <tr><td colspan="3" style="color:var(--muted);text-align:center;padding:20px">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Live Archivo -->
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-dot" style="background:var(--accent);box-shadow:0 0 6px var(--accent)"></div>
+      <span class="panel-title">Live — Archivo MP4</span>
+    </div>
+    <div class="panel-body">
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <span class="ctrl-label">Video fuente</span>
+          <select id="liveFileSelect"><option value="">— Selecciona video —</option></select>
+        </div>
+        <button class="btn btn-green" id="btnLiveFileStart" onclick="liveFileStart()">▶ Iniciar</button>
+        <button class="btn btn-red"   id="btnLiveFileStop"  onclick="liveFileStop()" disabled>■ Detener</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Cámara -->
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-dot" style="background:var(--live);box-shadow:0 0 6px var(--live)"></div>
+      <span class="panel-title">Live — Cámara</span>
+    </div>
+    <div class="panel-body">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">
+        Captura desde <code style="color:var(--accent2)">/dev/video0</code> y transmite en vivo vía MPEG-DASH.
+      </p>
+      <div class="ctrl-row">
+        <button class="btn btn-green" id="btnCamStart" onclick="cameraStart()">▶ Iniciar cámara</button>
+        <button class="btn btn-red"   id="btnCamStop"  onclick="cameraStop()" disabled>■ Detener cámara</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const API = "/api";
+
+  // ── Toast ──────────────────────────────────────────────
+  function showToast(msg, ok = true) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.className = "toast show " + (ok ? "ok" : "err");
+    setTimeout(() => t.className = "toast", 3000);
+  }
+
+  // ── Cargar estado ──────────────────────────────────────
+  async function loadStatus() {
+    try {
+      const r = await fetch(`${API}/status`);
+      const d = await r.json();
+
+      // Live archivo
+      const lf = d.live_file.active;
+      document.getElementById("dotLiveFile").className = "status-dot " + (lf ? "live" : "");
+      document.getElementById("valLiveFile").textContent = lf ? "Activo" : "Inactivo";
+      document.getElementById("btnLiveFileStart").disabled = lf;
+      document.getElementById("btnLiveFileStop").disabled  = !lf;
+
+      // Live cámara
+      const lc = d.live_camera.active;
+      document.getElementById("dotLiveCam").className = "status-dot " + (lc ? "live" : "");
+      document.getElementById("valLiveCam").textContent = lc ? "Activo" : "Inactivo";
+      document.getElementById("btnCamStart").disabled = lc;
+      document.getElementById("btnCamStop").disabled  = !lc;
+
+      // Selector live file
+      const lfs = document.getElementById("liveFileSelect");
+      lfs.innerHTML = '<option value="">— Selecciona video —</option>';
+      (d.live_videos || []).forEach(v => {
+        const o = document.createElement("option");
+        o.value = v; o.textContent = v;
+        lfs.appendChild(o);
+      });
+
+      // Selector VOD file
+      const vfs = document.getElementById("vodFileSelect");
+      const prev = vfs.value;
+      vfs.innerHTML = '<option value="">— Selecciona archivo —</option>';
+      (d.videos || []).forEach(v => {
+        const o = document.createElement("option");
+        o.value = v; o.textContent = v;
+        vfs.appendChild(o);
+      });
+      if (prev) vfs.value = prev;
+
+      // Tabla VODs
+      const tbody = document.getElementById("vodTableBody");
+      if (!d.vods || d.vods.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" style="color:var(--muted);text-align:center;padding:20px">Sin VODs publicados</td></tr>';
+      } else {
+        tbody.innerHTML = d.vods.map(v => `
+          <tr>
+            <td>${v}</td>
+            <td><span class="badge badge-vod">VOD</span></td>
+            <td>
+              <button class="btn btn-ghost" style="padding:4px 12px;font-size:11px;"
+                onclick="deleteVod('${v}')">🗑 Eliminar</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+    } catch(e) {
+      showToast("No se pudo conectar con la API", false);
+    }
+  }
+
+  // ── Subir archivo ──────────────────────────────────────
+  function handleFile(file) {
+    if (!file) return;
+    const wrap  = document.getElementById("progressWrap");
+    const fill  = document.getElementById("progressFill");
+    const label = document.getElementById("progressLabel");
+    wrap.style.display = "block";
+    fill.style.width = "0%";
+    label.textContent = `Subiendo ${file.name}...`;
+
+    const fd = new FormData();
+    fd.append("file", file);
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${API}/upload`);
+    xhr.upload.onprogress = e => {
+      if (e.lengthComputable) {
+        const pct = Math.round(e.loaded / e.total * 100);
+        fill.style.width = pct + "%";
+        label.textContent = `Subiendo ${file.name}... ${pct}%`;
+      }
+    };
+    xhr.onload = () => {
+      const d = JSON.parse(xhr.responseText);
+      if (d.ok) {
+        fill.style.width = "100%";
+        label.textContent = `✓ ${file.name} subido correctamente`;
+        showToast(`Archivo subido: ${file.name}`);
+        loadStatus();
+      } else {
+        label.textContent = `✗ Error: ${d.msg}`;
+        showToast(d.msg, false);
+      }
+    };
+    xhr.onerror = () => showToast("Error de red al subir", false);
+    xhr.send(fd);
+  }
+
+  // Drag & drop
+  const zone = document.getElementById("uploadZone");
+  zone.addEventListener("dragover",  e => { e.preventDefault(); zone.classList.add("drag"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("drag"));
+  zone.addEventListener("drop", e => {
+    e.preventDefault(); zone.classList.remove("drag");
+    handleFile(e.dataTransfer.files[0]);
+  });
+
+  // ── Convertir VOD ──────────────────────────────────────
+  async function buildVod() {
+    const filename = document.getElementById("vodFileSelect").value;
+    const run_name = document.getElementById("vodRunName").value.trim();
+    if (!filename || !run_name) { showToast("Selecciona archivo y escribe un nombre", false); return; }
+    showToast(`Convirtiendo '${filename}' → este proceso puede tardar varios minutos...`);
+    try {
+      const r = await fetch(`${API}/vod/build`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ filename, run_name })
+      });
+      const d = await r.json();
+      showToast(d.msg, d.ok);
+      if (d.ok) loadStatus();
+    } catch(e) { showToast("Error al conectar con la API", false); }
+  }
+
+  // ── Eliminar VOD ───────────────────────────────────────
+  async function deleteVod(run_name) {
+    if (!confirm(`¿Eliminar VOD '${run_name}'?`)) return;
+    try {
+      const r = await fetch(`${API}/vod/delete`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ run_name })
+      });
+      const d = await r.json();
+      showToast(d.msg, d.ok);
+      if (d.ok) loadStatus();
+    } catch(e) { showToast("Error al conectar con la API", false); }
+  }
+
+  // ── Live archivo ───────────────────────────────────────
+  async function liveFileStart() {
+    const video = document.getElementById("liveFileSelect").value;
+    if (!video) { showToast("Selecciona un video", false); return; }
+    try {
+      const r = await fetch(`${API}/live/file/start`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ video })
+      });
+      const d = await r.json();
+      showToast(d.ok ? `Live iniciado: ${video}` : d.msg, d.ok);
+      setTimeout(loadStatus, 1500);
+    } catch(e) { showToast("Error al conectar con la API", false); }
+  }
+
+  async function liveFileStop() {
+    try {
+      const r = await fetch(`${API}/live/file/stop`, { method: "POST" });
+      const d = await r.json();
+      showToast(d.msg, d.ok);
+      setTimeout(loadStatus, 1000);
+    } catch(e) { showToast("Error al conectar con la API", false); }
+  }
+
+  // ── Live cámara ────────────────────────────────────────
+  async function cameraStart() {
+    try {
+      const r = await fetch(`${API}/live/camera/start`, { method: "POST" });
+      const d = await r.json();
+      showToast(d.ok ? "Live cámara iniciado" : d.msg, d.ok);
+      setTimeout(loadStatus, 1500);
+    } catch(e) { showToast("Error al conectar con la API", false); }
+  }
+
+  async function cameraStop() {
+    try {
+      const r = await fetch(`${API}/live/camera/stop`, { method: "POST" });
+      const d = await r.json();
+      showToast(d.msg, d.ok);
+      setTimeout(loadStatus, 1000);
+    } catch(e) { showToast("Error al conectar con la API", false); }
+  }
+
+  // ── Init ───────────────────────────────────────────────
+  loadStatus();
+  setInterval(loadStatus, 10000);
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "nb_ep01",
+      "title": "Nb Ep01",
+      "mpd": "/nb_ep01/stream.mpd",
+      "type": "vod"
+    },
+    {
+      "id": "nb_ep02",
+      "title": "Nb Ep02",
+      "mpd": "/nb_ep02/stream.mpd",
+      "type": "vod"
+    },
+    {
+      "id": "soloep1",
+      "title": "Soloep1",
+      "mpd": "/soloep1/stream.mpd",
+      "type": "vod"
+    },
+    {
+      "id": "camera",
+      "title": "Live C\u00e1mara",
+      "mpd": "/camera/camera.mpd",
+      "type": "camera"
+    }
+  ]
+}
