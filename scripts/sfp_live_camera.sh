@@ -28,8 +28,8 @@ echo "[camera] Pipes creados"
 
 # ── Etapa A: un solo FFmpeg, 4 video + 1 audio → pipes MPEGTS ───
 ${FFMPEG} -hide_banner -y \
-  -f v4l2 -input_format mjpeg -framerate 30 -video_size 1280x720 -i /dev/video0 \
-  -f alsa -thread_queue_size 512 -use_wallclock_as_timestamps 1 -i hw:1,0 \
+  -f v4l2 -thread_queue_size 4096 -input_format mjpeg -framerate 30 -video_size 1280x720 -i /dev/video0 \
+  -f alsa -thread_queue_size 4096 -use_wallclock_as_timestamps 1 -i hw:1,0 \
   \
   -filter_complex \
     "[0:v]setsar=1,setpts=PTS-STARTPTS,split=4[v1][v2][v3][v4]; \

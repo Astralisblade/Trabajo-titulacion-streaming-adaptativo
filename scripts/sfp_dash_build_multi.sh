@@ -23,7 +23,7 @@ mkdir -p "${OUT_DASH}" "${OUT_PUB}"
 MPD_NAME="stream.mpd"
 
 # Ladder (estable y típica para 1080p -> 360p)
-# Los bitrates se pueden ajustar bitrates después
+# Puedes ajustar bitrates después, pero estos son un buen punto de partida
 V1080="5000k"
 V720="3000k"
 V540="1800k"
