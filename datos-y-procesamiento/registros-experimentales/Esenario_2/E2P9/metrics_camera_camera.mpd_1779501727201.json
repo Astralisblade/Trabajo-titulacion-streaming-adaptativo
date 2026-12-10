@@ -1,0 +1,1829 @@
+{
+  "meta": {
+    "mpd_url": "http://192.168.10.20/camera/camera.mpd",
+    "started_at_iso": "2026-05-23T01:57:03.746Z",
+    "exported_at_iso": "2026-05-23T02:02:07.201Z",
+    "duration_s": 300
+  },
+  "retardo_de_inicio_s": 3.08,
+  "samples": [
+    {
+      "t_s": 1,
+      "bitrate_promedio_kbps": null,
+      "tasa_de_cambios_de_calidad": 0,
+      "estabilidad_del_flujo_cambios_por_min": 0
+    },
+    {
+      "t_s": 2,
+      "bitrate_promedio_kbps": null,
+      "tasa_de_cambios_de_calidad": 0,
+      "estabilidad_del_flujo_cambios_por_min": 0
+    },
+    {
+      "t_s": 3,
+      "bitrate_promedio_kbps": 744,
+      "tasa_de_cambios_de_calidad": 0,
+      "estabilidad_del_flujo_cambios_por_min": 0
+    },
+    {
+      "t_s": 4,
+      "bitrate_promedio_kbps": 744,
+      "tasa_de_cambios_de_calidad": 2,
+      "estabilidad_del_flujo_cambios_por_min": 120
+    },
+    {
+      "t_s": 5,
+      "bitrate_promedio_kbps": 820.67,
+      "tasa_de_cambios_de_calidad": 3,
+      "estabilidad_del_flujo_cambios_por_min": 180
+    },
+    {
+      "t_s": 6,
+      "bitrate_promedio_kbps": 878,
+      "tasa_de_cambios_de_calidad": 3,
+      "estabilidad_del_flujo_cambios_por_min": 90
+    },
+    {
+      "t_s": 7,
+      "bitrate_promedio_kbps": 922.4,
+      "tasa_de_cambios_de_calidad": 3,
+      "estabilidad_del_flujo_cambios_por_min": 60
+    },
+    {
+      "t_s": 8,
+      "bitrate_promedio_kbps": 958.17,
+      "tasa_de_cambios_de_calidad": 3,
+      "estabilidad_del_flujo_cambios_por_min": 45
+    },
+    {
+      "t_s": 9,
+      "bitrate_promedio_kbps": 983.71,
+      "tasa_de_cambios_de_calidad": 3,
+      "estabilidad_del_flujo_cambios_por_min": 36
+    },
+    {
+      "t_s": 10,
+      "bitrate_promedio_kbps": 998.88,
+      "tasa_de_cambios_de_calidad": 3,
+      "estabilidad_del_flujo_cambios_por_min": 30
+    },
+    {
+      "t_s": 11,
+      "bitrate_promedio_kbps": 1014.56,
+      "tasa_de_cambios_de_calidad": 3,
+      "estabilidad_del_flujo_cambios_por_min": 25.71
+    },
+    {
+      "t_s": 12,
+      "bitrate_promedio_kbps": 1028.6,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 30
+    },
+    {
+      "t_s": 13,
+      "bitrate_promedio_kbps": 1041.45,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 26.67
+    },
+    {
+      "t_s": 14,
+      "bitrate_promedio_kbps": 1055,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 24
+    },
+    {
+      "t_s": 15,
+      "bitrate_promedio_kbps": 1067.38,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 21.82
+    },
+    {
+      "t_s": 16,
+      "bitrate_promedio_kbps": 1079.14,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 20
+    },
+    {
+      "t_s": 17,
+      "bitrate_promedio_kbps": 1090,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 18.46
+    },
+    {
+      "t_s": 18,
+      "bitrate_promedio_kbps": 1100.69,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 17.14
+    },
+    {
+      "t_s": 19,
+      "bitrate_promedio_kbps": 1110.59,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 16
+    },
+    {
+      "t_s": 20,
+      "bitrate_promedio_kbps": 1120.28,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 15
+    },
+    {
+      "t_s": 21,
+      "bitrate_promedio_kbps": 1129.68,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 14.12
+    },
+    {
+      "t_s": 22,
+      "bitrate_promedio_kbps": 1138.5,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 13.33
+    },
+    {
+      "t_s": 23,
+      "bitrate_promedio_kbps": 1146.48,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 12.63
+    },
+    {
+      "t_s": 24,
+      "bitrate_promedio_kbps": 1153.73,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 12
+    },
+    {
+      "t_s": 25,
+      "bitrate_promedio_kbps": 1153.91,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 11.43
+    },
+    {
+      "t_s": 26,
+      "bitrate_promedio_kbps": 1155.67,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 10.91
+    },
+    {
+      "t_s": 27,
+      "bitrate_promedio_kbps": 1158,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 10.43
+    },
+    {
+      "t_s": 28,
+      "bitrate_promedio_kbps": 1155.54,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 10
+    },
+    {
+      "t_s": 29,
+      "bitrate_promedio_kbps": 1154.11,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 9.6
+    },
+    {
+      "t_s": 30,
+      "bitrate_promedio_kbps": 1153.57,
+      "tasa_de_cambios_de_calidad": 4,
+      "estabilidad_del_flujo_cambios_por_min": 9.23
+    },
+    {
+      "t_s": 31,
+      "bitrate_promedio_kbps": 1154.21,
+      "tasa_de_cambios_de_calidad": 5,
+      "estabilidad_del_flujo_cambios_por_min": 11.11
+    },
+    {
+      "t_s": 32,
+      "bitrate_promedio_kbps": 1155.3,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 12.86
+    },
+    {
+      "t_s": 33,
+      "bitrate_promedio_kbps": 1157.06,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 12.41
+    },
+    {
+      "t_s": 34,
+      "bitrate_promedio_kbps": 1159.19,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 12
+    },
+    {
+      "t_s": 35,
+      "bitrate_promedio_kbps": 1161.36,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 11.61
+    },
+    {
+      "t_s": 36,
+      "bitrate_promedio_kbps": 1160.88,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 11.25
+    },
+    {
+      "t_s": 37,
+      "bitrate_promedio_kbps": 1161,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 10.91
+    },
+    {
+      "t_s": 38,
+      "bitrate_promedio_kbps": 1161.72,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 10.59
+    },
+    {
+      "t_s": 39,
+      "bitrate_promedio_kbps": 1162.41,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 10.29
+    },
+    {
+      "t_s": 40,
+      "bitrate_promedio_kbps": 1162.21,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 10
+    },
+    {
+      "t_s": 41,
+      "bitrate_promedio_kbps": 1160.85,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 9.47
+    },
+    {
+      "t_s": 42,
+      "bitrate_promedio_kbps": 1160.18,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 9.47
+    },
+    {
+      "t_s": 43,
+      "bitrate_promedio_kbps": 1160.05,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 9
+    },
+    {
+      "t_s": 44,
+      "bitrate_promedio_kbps": 1160.69,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 8.78
+    },
+    {
+      "t_s": 45,
+      "bitrate_promedio_kbps": 1161.65,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 8.57
+    },
+    {
+      "t_s": 46,
+      "bitrate_promedio_kbps": 1162.57,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 8.37
+    },
+    {
+      "t_s": 47,
+      "bitrate_promedio_kbps": 1163.69,
+      "tasa_de_cambios_de_calidad": 6,
+      "estabilidad_del_flujo_cambios_por_min": 8.18
+    },
+    {
+      "t_s": 48,
+      "bitrate_promedio_kbps": 1164.89,
+      "tasa_de_cambios_de_calidad": 8,
+      "estabilidad_del_flujo_cambios_por_min": 10.67
+    },
+    {
+      "t_s": 49,
+      "bitrate_promedio_kbps": 1166.26,
+      "tasa_de_cambios_de_calidad": 8,
+      "estabilidad_del_flujo_cambios_por_min": 10.43
+    },
+    {
+      "t_s": 50,
+      "bitrate_promedio_kbps": 1167.81,
+      "tasa_de_cambios_de_calidad": 9,
+      "estabilidad_del_flujo_cambios_por_min": 11.49
+    },
+    {
+      "t_s": 51,
+      "bitrate_promedio_kbps": 1169.45,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 12.5
+    },
+    {
+      "t_s": 52,
+      "bitrate_promedio_kbps": 1169.74,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 12.24
+    },
+    {
+      "t_s": 53,
+      "bitrate_promedio_kbps": 1170.35,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 12
+    },
+    {
+      "t_s": 54,
+      "bitrate_promedio_kbps": 1171.1,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 11.76
+    },
+    {
+      "t_s": 55,
+      "bitrate_promedio_kbps": 1171.94,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 11.54
+    },
+    {
+      "t_s": 56,
+      "bitrate_promedio_kbps": 1172.76,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 11.32
+    },
+    {
+      "t_s": 57,
+      "bitrate_promedio_kbps": 1171.58,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 11.11
+    },
+    {
+      "t_s": 58,
+      "bitrate_promedio_kbps": 1169.21,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 10.91
+    },
+    {
+      "t_s": 59,
+      "bitrate_promedio_kbps": 1166.07,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 10.71
+    },
+    {
+      "t_s": 60,
+      "bitrate_promedio_kbps": 1163.9,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 10.53
+    },
+    {
+      "t_s": 61,
+      "bitrate_promedio_kbps": 1161.29,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 10.34
+    },
+    {
+      "t_s": 62,
+      "bitrate_promedio_kbps": 1159.62,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 10.17
+    },
+    {
+      "t_s": 63,
+      "bitrate_promedio_kbps": 1158.38,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 10
+    },
+    {
+      "t_s": 64,
+      "bitrate_promedio_kbps": 1157.5,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 9.84
+    },
+    {
+      "t_s": 65,
+      "bitrate_promedio_kbps": 1155.17,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 9.68
+    },
+    {
+      "t_s": 66,
+      "bitrate_promedio_kbps": 1152.92,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 9.52
+    },
+    {
+      "t_s": 67,
+      "bitrate_promedio_kbps": 1150.05,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 9.38
+    },
+    {
+      "t_s": 68,
+      "bitrate_promedio_kbps": 1146.73,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 9.23
+    },
+    {
+      "t_s": 69,
+      "bitrate_promedio_kbps": 1143.99,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 9.09
+    },
+    {
+      "t_s": 70,
+      "bitrate_promedio_kbps": 1142.18,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 8.96
+    },
+    {
+      "t_s": 71,
+      "bitrate_promedio_kbps": 1140.81,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 8.82
+    },
+    {
+      "t_s": 72,
+      "bitrate_promedio_kbps": 1138.26,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 8.7
+    },
+    {
+      "t_s": 73,
+      "bitrate_promedio_kbps": 1136.15,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 8.57
+    },
+    {
+      "t_s": 74,
+      "bitrate_promedio_kbps": 1134.46,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 8.45
+    },
+    {
+      "t_s": 75,
+      "bitrate_promedio_kbps": 1133.45,
+      "tasa_de_cambios_de_calidad": 10,
+      "estabilidad_del_flujo_cambios_por_min": 8.33
+    },
+    {
+      "t_s": 76,
+      "bitrate_promedio_kbps": 1132.84,
+      "tasa_de_cambios_de_calidad": 11,
+      "estabilidad_del_flujo_cambios_por_min": 9.04
+    },
+    {
+      "t_s": 77,
+      "bitrate_promedio_kbps": 1132.48,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 9.73
+    },
+    {
+      "t_s": 78,
+      "bitrate_promedio_kbps": 1132.33,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 9.6
+    },
+    {
+      "t_s": 79,
+      "bitrate_promedio_kbps": 1132.3,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 9.47
+    },
+    {
+      "t_s": 80,
+      "bitrate_promedio_kbps": 1132.36,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 9.35
+    },
+    {
+      "t_s": 81,
+      "bitrate_promedio_kbps": 1132.42,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 9.23
+    },
+    {
+      "t_s": 82,
+      "bitrate_promedio_kbps": 1132.47,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 9.11
+    },
+    {
+      "t_s": 83,
+      "bitrate_promedio_kbps": 1132.46,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 9
+    },
+    {
+      "t_s": 84,
+      "bitrate_promedio_kbps": 1132.63,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 8.89
+    },
+    {
+      "t_s": 85,
+      "bitrate_promedio_kbps": 1132.93,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 8.78
+    },
+    {
+      "t_s": 86,
+      "bitrate_promedio_kbps": 1133.31,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 8.67
+    },
+    {
+      "t_s": 87,
+      "bitrate_promedio_kbps": 1133.76,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 8.57
+    },
+    {
+      "t_s": 88,
+      "bitrate_promedio_kbps": 1134.36,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 8.47
+    },
+    {
+      "t_s": 89,
+      "bitrate_promedio_kbps": 1135.01,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 8.37
+    },
+    {
+      "t_s": 90,
+      "bitrate_promedio_kbps": 1135.72,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 8.28
+    },
+    {
+      "t_s": 91,
+      "bitrate_promedio_kbps": 1136.52,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 8.18
+    },
+    {
+      "t_s": 92,
+      "bitrate_promedio_kbps": 1137.36,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 8.09
+    },
+    {
+      "t_s": 93,
+      "bitrate_promedio_kbps": 1138.3,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 8
+    },
+    {
+      "t_s": 94,
+      "bitrate_promedio_kbps": 1139.34,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 7.91
+    },
+    {
+      "t_s": 95,
+      "bitrate_promedio_kbps": 1140.41,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 7.83
+    },
+    {
+      "t_s": 96,
+      "bitrate_promedio_kbps": 1141.57,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 7.74
+    },
+    {
+      "t_s": 97,
+      "bitrate_promedio_kbps": 1142.72,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 7.66
+    },
+    {
+      "t_s": 98,
+      "bitrate_promedio_kbps": 1143.92,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 7.58
+    },
+    {
+      "t_s": 99,
+      "bitrate_promedio_kbps": 1145.14,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 7.5
+    },
+    {
+      "t_s": 100,
+      "bitrate_promedio_kbps": 1146.41,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 7.42
+    },
+    {
+      "t_s": 101,
+      "bitrate_promedio_kbps": 1147.65,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 7.35
+    },
+    {
+      "t_s": 102,
+      "bitrate_promedio_kbps": 1147.53,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 7.27
+    },
+    {
+      "t_s": 103,
+      "bitrate_promedio_kbps": 1147.6,
+      "tasa_de_cambios_de_calidad": 12,
+      "estabilidad_del_flujo_cambios_por_min": 7.2
+    },
+    {
+      "t_s": 104,
+      "bitrate_promedio_kbps": 1148.18,
+      "tasa_de_cambios_de_calidad": 13,
+      "estabilidad_del_flujo_cambios_por_min": 7.72
+    },
+    {
+      "t_s": 105,
+      "bitrate_promedio_kbps": 1148.83,
+      "tasa_de_cambios_de_calidad": 13,
+      "estabilidad_del_flujo_cambios_por_min": 7.65
+    },
+    {
+      "t_s": 106,
+      "bitrate_promedio_kbps": 1149.56,
+      "tasa_de_cambios_de_calidad": 13,
+      "estabilidad_del_flujo_cambios_por_min": 7.57
+    },
+    {
+      "t_s": 107,
+      "bitrate_promedio_kbps": 1150.33,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 8.08
+    },
+    {
+      "t_s": 108,
+      "bitrate_promedio_kbps": 1151.21,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 8
+    },
+    {
+      "t_s": 109,
+      "bitrate_promedio_kbps": 1152.15,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.92
+    },
+    {
+      "t_s": 110,
+      "bitrate_promedio_kbps": 1153.12,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.85
+    },
+    {
+      "t_s": 111,
+      "bitrate_promedio_kbps": 1154.17,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.78
+    },
+    {
+      "t_s": 112,
+      "bitrate_promedio_kbps": 1155.24,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.71
+    },
+    {
+      "t_s": 113,
+      "bitrate_promedio_kbps": 1156.38,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.64
+    },
+    {
+      "t_s": 114,
+      "bitrate_promedio_kbps": 1157.54,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.57
+    },
+    {
+      "t_s": 115,
+      "bitrate_promedio_kbps": 1158.75,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.5
+    },
+    {
+      "t_s": 116,
+      "bitrate_promedio_kbps": 1160,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.43
+    },
+    {
+      "t_s": 117,
+      "bitrate_promedio_kbps": 1161.27,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.37
+    },
+    {
+      "t_s": 118,
+      "bitrate_promedio_kbps": 1162.54,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.3
+    },
+    {
+      "t_s": 119,
+      "bitrate_promedio_kbps": 1163.84,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.24
+    },
+    {
+      "t_s": 120,
+      "bitrate_promedio_kbps": 1165.14,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.18
+    },
+    {
+      "t_s": 121,
+      "bitrate_promedio_kbps": 1166.49,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.12
+    },
+    {
+      "t_s": 122,
+      "bitrate_promedio_kbps": 1167.87,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7.06
+    },
+    {
+      "t_s": 123,
+      "bitrate_promedio_kbps": 1169.27,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 7
+    },
+    {
+      "t_s": 124,
+      "bitrate_promedio_kbps": 1170.69,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 6.94
+    },
+    {
+      "t_s": 125,
+      "bitrate_promedio_kbps": 1172.11,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 6.89
+    },
+    {
+      "t_s": 126,
+      "bitrate_promedio_kbps": 1173.32,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 6.83
+    },
+    {
+      "t_s": 127,
+      "bitrate_promedio_kbps": 1174.55,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 6.77
+    },
+    {
+      "t_s": 128,
+      "bitrate_promedio_kbps": 1175.82,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 6.72
+    },
+    {
+      "t_s": 129,
+      "bitrate_promedio_kbps": 1177.06,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 6.67
+    },
+    {
+      "t_s": 130,
+      "bitrate_promedio_kbps": 1178.31,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 6.61
+    },
+    {
+      "t_s": 131,
+      "bitrate_promedio_kbps": 1179.57,
+      "tasa_de_cambios_de_calidad": 14,
+      "estabilidad_del_flujo_cambios_por_min": 6.56
+    },
+    {
+      "t_s": 132,
+      "bitrate_promedio_kbps": 1180.84,
+      "tasa_de_cambios_de_calidad": 15,
+      "estabilidad_del_flujo_cambios_por_min": 6.98
+    },
+    {
+      "t_s": 133,
+      "bitrate_promedio_kbps": 1182.13,
+      "tasa_de_cambios_de_calidad": 15,
+      "estabilidad_del_flujo_cambios_por_min": 6.92
+    },
+    {
+      "t_s": 134,
+      "bitrate_promedio_kbps": 1183.42,
+      "tasa_de_cambios_de_calidad": 15,
+      "estabilidad_del_flujo_cambios_por_min": 6.87
+    },
+    {
+      "t_s": 135,
+      "bitrate_promedio_kbps": 1184.72,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 7.27
+    },
+    {
+      "t_s": 136,
+      "bitrate_promedio_kbps": 1186.04,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 7.22
+    },
+    {
+      "t_s": 137,
+      "bitrate_promedio_kbps": 1187.36,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 7.16
+    },
+    {
+      "t_s": 138,
+      "bitrate_promedio_kbps": 1188.69,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 7.11
+    },
+    {
+      "t_s": 139,
+      "bitrate_promedio_kbps": 1190.05,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 7.06
+    },
+    {
+      "t_s": 140,
+      "bitrate_promedio_kbps": 1191.41,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 7.01
+    },
+    {
+      "t_s": 141,
+      "bitrate_promedio_kbps": 1192.74,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.96
+    },
+    {
+      "t_s": 142,
+      "bitrate_promedio_kbps": 1193.89,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.91
+    },
+    {
+      "t_s": 143,
+      "bitrate_promedio_kbps": 1195.05,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.86
+    },
+    {
+      "t_s": 144,
+      "bitrate_promedio_kbps": 1196.21,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.81
+    },
+    {
+      "t_s": 145,
+      "bitrate_promedio_kbps": 1197.38,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.76
+    },
+    {
+      "t_s": 146,
+      "bitrate_promedio_kbps": 1198.56,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.71
+    },
+    {
+      "t_s": 147,
+      "bitrate_promedio_kbps": 1199.73,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.67
+    },
+    {
+      "t_s": 148,
+      "bitrate_promedio_kbps": 1200.91,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.62
+    },
+    {
+      "t_s": 149,
+      "bitrate_promedio_kbps": 1202.1,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.58
+    },
+    {
+      "t_s": 150,
+      "bitrate_promedio_kbps": 1202.59,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.53
+    },
+    {
+      "t_s": 151,
+      "bitrate_promedio_kbps": 1203.17,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.49
+    },
+    {
+      "t_s": 152,
+      "bitrate_promedio_kbps": 1203.81,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.44
+    },
+    {
+      "t_s": 153,
+      "bitrate_promedio_kbps": 1203.75,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.4
+    },
+    {
+      "t_s": 154,
+      "bitrate_promedio_kbps": 1203.89,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.36
+    },
+    {
+      "t_s": 155,
+      "bitrate_promedio_kbps": 1204.04,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.32
+    },
+    {
+      "t_s": 156,
+      "bitrate_promedio_kbps": 1204.18,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.27
+    },
+    {
+      "t_s": 157,
+      "bitrate_promedio_kbps": 1204.4,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.23
+    },
+    {
+      "t_s": 158,
+      "bitrate_promedio_kbps": 1204.7,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.19
+    },
+    {
+      "t_s": 159,
+      "bitrate_promedio_kbps": 1205.1,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.15
+    },
+    {
+      "t_s": 160,
+      "bitrate_promedio_kbps": 1205.57,
+      "tasa_de_cambios_de_calidad": 16,
+      "estabilidad_del_flujo_cambios_por_min": 6.11
+    },
+    {
+      "t_s": 161,
+      "bitrate_promedio_kbps": 1206.14,
+      "tasa_de_cambios_de_calidad": 17,
+      "estabilidad_del_flujo_cambios_por_min": 6.46
+    },
+    {
+      "t_s": 162,
+      "bitrate_promedio_kbps": 1206.78,
+      "tasa_de_cambios_de_calidad": 17,
+      "estabilidad_del_flujo_cambios_por_min": 6.42
+    },
+    {
+      "t_s": 163,
+      "bitrate_promedio_kbps": 1207.14,
+      "tasa_de_cambios_de_calidad": 17,
+      "estabilidad_del_flujo_cambios_por_min": 6.38
+    },
+    {
+      "t_s": 164,
+      "bitrate_promedio_kbps": 1207.62,
+      "tasa_de_cambios_de_calidad": 17,
+      "estabilidad_del_flujo_cambios_por_min": 6.34
+    },
+    {
+      "t_s": 165,
+      "bitrate_promedio_kbps": 1208.15,
+      "tasa_de_cambios_de_calidad": 18,
+      "estabilidad_del_flujo_cambios_por_min": 6.67
+    },
+    {
+      "t_s": 166,
+      "bitrate_promedio_kbps": 1208.78,
+      "tasa_de_cambios_de_calidad": 18,
+      "estabilidad_del_flujo_cambios_por_min": 6.63
+    },
+    {
+      "t_s": 167,
+      "bitrate_promedio_kbps": 1209.42,
+      "tasa_de_cambios_de_calidad": 18,
+      "estabilidad_del_flujo_cambios_por_min": 6.59
+    },
+    {
+      "t_s": 168,
+      "bitrate_promedio_kbps": 1210.1,
+      "tasa_de_cambios_de_calidad": 18,
+      "estabilidad_del_flujo_cambios_por_min": 6.55
+    },
+    {
+      "t_s": 169,
+      "bitrate_promedio_kbps": 1210.79,
+      "tasa_de_cambios_de_calidad": 18,
+      "estabilidad_del_flujo_cambios_por_min": 6.51
+    },
+    {
+      "t_s": 170,
+      "bitrate_promedio_kbps": 1211.49,
+      "tasa_de_cambios_de_calidad": 18,
+      "estabilidad_del_flujo_cambios_por_min": 6.47
+    },
+    {
+      "t_s": 171,
+      "bitrate_promedio_kbps": 1212.19,
+      "tasa_de_cambios_de_calidad": 18,
+      "estabilidad_del_flujo_cambios_por_min": 6.43
+    },
+    {
+      "t_s": 172,
+      "bitrate_promedio_kbps": 1212.81,
+      "tasa_de_cambios_de_calidad": 18,
+      "estabilidad_del_flujo_cambios_por_min": 6.39
+    },
+    {
+      "t_s": 173,
+      "bitrate_promedio_kbps": 1213.45,
+      "tasa_de_cambios_de_calidad": 18,
+      "estabilidad_del_flujo_cambios_por_min": 6.35
+    },
+    {
+      "t_s": 174,
+      "bitrate_promedio_kbps": 1214.1,
+      "tasa_de_cambios_de_calidad": 19,
+      "estabilidad_del_flujo_cambios_por_min": 6.67
+    },
+    {
+      "t_s": 175,
+      "bitrate_promedio_kbps": 1214.77,
+      "tasa_de_cambios_de_calidad": 21,
+      "estabilidad_del_flujo_cambios_por_min": 7.33
+    },
+    {
+      "t_s": 176,
+      "bitrate_promedio_kbps": 1215.45,
+      "tasa_de_cambios_de_calidad": 21,
+      "estabilidad_del_flujo_cambios_por_min": 7.28
+    },
+    {
+      "t_s": 177,
+      "bitrate_promedio_kbps": 1215.58,
+      "tasa_de_cambios_de_calidad": 21,
+      "estabilidad_del_flujo_cambios_por_min": 7.24
+    },
+    {
+      "t_s": 178,
+      "bitrate_promedio_kbps": 1215.52,
+      "tasa_de_cambios_de_calidad": 21,
+      "estabilidad_del_flujo_cambios_por_min": 7.2
+    },
+    {
+      "t_s": 179,
+      "bitrate_promedio_kbps": 1215.6,
+      "tasa_de_cambios_de_calidad": 21,
+      "estabilidad_del_flujo_cambios_por_min": 7.16
+    },
+    {
+      "t_s": 180,
+      "bitrate_promedio_kbps": 1215.81,
+      "tasa_de_cambios_de_calidad": 21,
+      "estabilidad_del_flujo_cambios_por_min": 7.12
+    },
+    {
+      "t_s": 181,
+      "bitrate_promedio_kbps": 1216.08,
+      "tasa_de_cambios_de_calidad": 21,
+      "estabilidad_del_flujo_cambios_por_min": 7.08
+    },
+    {
+      "t_s": 182,
+      "bitrate_promedio_kbps": 1216.42,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 7.37
+    },
+    {
+      "t_s": 183,
+      "bitrate_promedio_kbps": 1216.82,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 7.33
+    },
+    {
+      "t_s": 184,
+      "bitrate_promedio_kbps": 1217.27,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 7.29
+    },
+    {
+      "t_s": 185,
+      "bitrate_promedio_kbps": 1217.74,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 7.25
+    },
+    {
+      "t_s": 186,
+      "bitrate_promedio_kbps": 1218.21,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 7.21
+    },
+    {
+      "t_s": 187,
+      "bitrate_promedio_kbps": 1218.21,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 7.17
+    },
+    {
+      "t_s": 188,
+      "bitrate_promedio_kbps": 1218.28,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 7.14
+    },
+    {
+      "t_s": 189,
+      "bitrate_promedio_kbps": 1218.49,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 7.1
+    },
+    {
+      "t_s": 190,
+      "bitrate_promedio_kbps": 1218.78,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 7.06
+    },
+    {
+      "t_s": 191,
+      "bitrate_promedio_kbps": 1219.12,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 7.02
+    },
+    {
+      "t_s": 192,
+      "bitrate_promedio_kbps": 1219.51,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.98
+    },
+    {
+      "t_s": 193,
+      "bitrate_promedio_kbps": 1219.92,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.95
+    },
+    {
+      "t_s": 194,
+      "bitrate_promedio_kbps": 1220.36,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.91
+    },
+    {
+      "t_s": 195,
+      "bitrate_promedio_kbps": 1220.83,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.88
+    },
+    {
+      "t_s": 196,
+      "bitrate_promedio_kbps": 1221.32,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.84
+    },
+    {
+      "t_s": 197,
+      "bitrate_promedio_kbps": 1221.86,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.8
+    },
+    {
+      "t_s": 198,
+      "bitrate_promedio_kbps": 1222.4,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.77
+    },
+    {
+      "t_s": 199,
+      "bitrate_promedio_kbps": 1223.06,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.73
+    },
+    {
+      "t_s": 200,
+      "bitrate_promedio_kbps": 1223.72,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.7
+    },
+    {
+      "t_s": 201,
+      "bitrate_promedio_kbps": 1224.19,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.67
+    },
+    {
+      "t_s": 202,
+      "bitrate_promedio_kbps": 1224.82,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.63
+    },
+    {
+      "t_s": 203,
+      "bitrate_promedio_kbps": 1225.11,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.6
+    },
+    {
+      "t_s": 204,
+      "bitrate_promedio_kbps": 1225.4,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.57
+    },
+    {
+      "t_s": 205,
+      "bitrate_promedio_kbps": 1225.41,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.53
+    },
+    {
+      "t_s": 206,
+      "bitrate_promedio_kbps": 1225.49,
+      "tasa_de_cambios_de_calidad": 22,
+      "estabilidad_del_flujo_cambios_por_min": 6.5
+    },
+    {
+      "t_s": 207,
+      "bitrate_promedio_kbps": 1225.41,
+      "tasa_de_cambios_de_calidad": 23,
+      "estabilidad_del_flujo_cambios_por_min": 6.76
+    },
+    {
+      "t_s": 208,
+      "bitrate_promedio_kbps": 1225.17,
+      "tasa_de_cambios_de_calidad": 23,
+      "estabilidad_del_flujo_cambios_por_min": 6.73
+    },
+    {
+      "t_s": 209,
+      "bitrate_promedio_kbps": 1225.57,
+      "tasa_de_cambios_de_calidad": 23,
+      "estabilidad_del_flujo_cambios_por_min": 6.7
+    },
+    {
+      "t_s": 210,
+      "bitrate_promedio_kbps": 1225.98,
+      "tasa_de_cambios_de_calidad": 23,
+      "estabilidad_del_flujo_cambios_por_min": 6.67
+    },
+    {
+      "t_s": 211,
+      "bitrate_promedio_kbps": 1226.42,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.92
+    },
+    {
+      "t_s": 212,
+      "bitrate_promedio_kbps": 1226.89,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.89
+    },
+    {
+      "t_s": 213,
+      "bitrate_promedio_kbps": 1227.37,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.86
+    },
+    {
+      "t_s": 214,
+      "bitrate_promedio_kbps": 1227.89,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.82
+    },
+    {
+      "t_s": 215,
+      "bitrate_promedio_kbps": 1228.41,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.79
+    },
+    {
+      "t_s": 216,
+      "bitrate_promedio_kbps": 1228.93,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.76
+    },
+    {
+      "t_s": 217,
+      "bitrate_promedio_kbps": 1228.46,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.73
+    },
+    {
+      "t_s": 218,
+      "bitrate_promedio_kbps": 1228.18,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.7
+    },
+    {
+      "t_s": 219,
+      "bitrate_promedio_kbps": 1227.9,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.67
+    },
+    {
+      "t_s": 220,
+      "bitrate_promedio_kbps": 1227.14,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.64
+    },
+    {
+      "t_s": 221,
+      "bitrate_promedio_kbps": 1226.21,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.61
+    },
+    {
+      "t_s": 222,
+      "bitrate_promedio_kbps": 1224.91,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.58
+    },
+    {
+      "t_s": 223,
+      "bitrate_promedio_kbps": 1223.77,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.55
+    },
+    {
+      "t_s": 224,
+      "bitrate_promedio_kbps": 1222.55,
+      "tasa_de_cambios_de_calidad": 24,
+      "estabilidad_del_flujo_cambios_por_min": 6.52
+    },
+    {
+      "t_s": 225,
+      "bitrate_promedio_kbps": 1221.48,
+      "tasa_de_cambios_de_calidad": 25,
+      "estabilidad_del_flujo_cambios_por_min": 6.76
+    },
+    {
+      "t_s": 226,
+      "bitrate_promedio_kbps": 1220.68,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 7
+    },
+    {
+      "t_s": 227,
+      "bitrate_promedio_kbps": 1219.99,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.96
+    },
+    {
+      "t_s": 228,
+      "bitrate_promedio_kbps": 1219.51,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.93
+    },
+    {
+      "t_s": 229,
+      "bitrate_promedio_kbps": 1219.21,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.9
+    },
+    {
+      "t_s": 230,
+      "bitrate_promedio_kbps": 1218.91,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.87
+    },
+    {
+      "t_s": 231,
+      "bitrate_promedio_kbps": 1218.17,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.84
+    },
+    {
+      "t_s": 232,
+      "bitrate_promedio_kbps": 1217.37,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.81
+    },
+    {
+      "t_s": 233,
+      "bitrate_promedio_kbps": 1216.44,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.78
+    },
+    {
+      "t_s": 234,
+      "bitrate_promedio_kbps": 1215.26,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.75
+    },
+    {
+      "t_s": 235,
+      "bitrate_promedio_kbps": 1214.38,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.72
+    },
+    {
+      "t_s": 236,
+      "bitrate_promedio_kbps": 1213.62,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.7
+    },
+    {
+      "t_s": 237,
+      "bitrate_promedio_kbps": 1213.09,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.67
+    },
+    {
+      "t_s": 238,
+      "bitrate_promedio_kbps": 1212.75,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.64
+    },
+    {
+      "t_s": 239,
+      "bitrate_promedio_kbps": 1212.42,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.61
+    },
+    {
+      "t_s": 240,
+      "bitrate_promedio_kbps": 1212.08,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.58
+    },
+    {
+      "t_s": 241,
+      "bitrate_promedio_kbps": 1211.2,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.55
+    },
+    {
+      "t_s": 242,
+      "bitrate_promedio_kbps": 1210.32,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.53
+    },
+    {
+      "t_s": 243,
+      "bitrate_promedio_kbps": 1208.95,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.5
+    },
+    {
+      "t_s": 244,
+      "bitrate_promedio_kbps": 1207.73,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.47
+    },
+    {
+      "t_s": 245,
+      "bitrate_promedio_kbps": 1206.5,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.45
+    },
+    {
+      "t_s": 246,
+      "bitrate_promedio_kbps": 1205.39,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.42
+    },
+    {
+      "t_s": 247,
+      "bitrate_promedio_kbps": 1204.29,
+      "tasa_de_cambios_de_calidad": 26,
+      "estabilidad_del_flujo_cambios_por_min": 6.39
+    },
+    {
+      "t_s": 248,
+      "bitrate_promedio_kbps": 1203.21,
+      "tasa_de_cambios_de_calidad": 27,
+      "estabilidad_del_flujo_cambios_por_min": 6.61
+    },
+    {
+      "t_s": 249,
+      "bitrate_promedio_kbps": 1202.16,
+      "tasa_de_cambios_de_calidad": 27,
+      "estabilidad_del_flujo_cambios_por_min": 6.59
+    },
+    {
+      "t_s": 250,
+      "bitrate_promedio_kbps": 1201.48,
+      "tasa_de_cambios_de_calidad": 27,
+      "estabilidad_del_flujo_cambios_por_min": 6.56
+    },
+    {
+      "t_s": 251,
+      "bitrate_promedio_kbps": 1200.92,
+      "tasa_de_cambios_de_calidad": 27,
+      "estabilidad_del_flujo_cambios_por_min": 6.53
+    },
+    {
+      "t_s": 252,
+      "bitrate_promedio_kbps": 1200.41,
+      "tasa_de_cambios_de_calidad": 27,
+      "estabilidad_del_flujo_cambios_por_min": 6.51
+    },
+    {
+      "t_s": 253,
+      "bitrate_promedio_kbps": 1199.94,
+      "tasa_de_cambios_de_calidad": 27,
+      "estabilidad_del_flujo_cambios_por_min": 6.48
+    },
+    {
+      "t_s": 254,
+      "bitrate_promedio_kbps": 1199.5,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.69
+    },
+    {
+      "t_s": 255,
+      "bitrate_promedio_kbps": 1199.1,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.67
+    },
+    {
+      "t_s": 256,
+      "bitrate_promedio_kbps": 1198.52,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.64
+    },
+    {
+      "t_s": 257,
+      "bitrate_promedio_kbps": 1197.59,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.61
+    },
+    {
+      "t_s": 258,
+      "bitrate_promedio_kbps": 1196.77,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.59
+    },
+    {
+      "t_s": 259,
+      "bitrate_promedio_kbps": 1195.62,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.56
+    },
+    {
+      "t_s": 260,
+      "bitrate_promedio_kbps": 1194.59,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.54
+    },
+    {
+      "t_s": 261,
+      "bitrate_promedio_kbps": 1193.58,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.51
+    },
+    {
+      "t_s": 262,
+      "bitrate_promedio_kbps": 1192.52,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.49
+    },
+    {
+      "t_s": 263,
+      "bitrate_promedio_kbps": 1191.75,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.46
+    },
+    {
+      "t_s": 264,
+      "bitrate_promedio_kbps": 1191.13,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.44
+    },
+    {
+      "t_s": 265,
+      "bitrate_promedio_kbps": 1190.6,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.41
+    },
+    {
+      "t_s": 266,
+      "bitrate_promedio_kbps": 1190.14,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.39
+    },
+    {
+      "t_s": 267,
+      "bitrate_promedio_kbps": 1189.68,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.36
+    },
+    {
+      "t_s": 268,
+      "bitrate_promedio_kbps": 1189.03,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.34
+    },
+    {
+      "t_s": 269,
+      "bitrate_promedio_kbps": 1188.05,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.32
+    },
+    {
+      "t_s": 270,
+      "bitrate_promedio_kbps": 1187.19,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.29
+    },
+    {
+      "t_s": 271,
+      "bitrate_promedio_kbps": 1186.34,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.27
+    },
+    {
+      "t_s": 272,
+      "bitrate_promedio_kbps": 1185.76,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.25
+    },
+    {
+      "t_s": 273,
+      "bitrate_promedio_kbps": 1185.21,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.22
+    },
+    {
+      "t_s": 274,
+      "bitrate_promedio_kbps": 1184.75,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.2
+    },
+    {
+      "t_s": 275,
+      "bitrate_promedio_kbps": 1184.32,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.18
+    },
+    {
+      "t_s": 276,
+      "bitrate_promedio_kbps": 1183.97,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.15
+    },
+    {
+      "t_s": 277,
+      "bitrate_promedio_kbps": 1183.68,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.13
+    },
+    {
+      "t_s": 278,
+      "bitrate_promedio_kbps": 1183.42,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.11
+    },
+    {
+      "t_s": 279,
+      "bitrate_promedio_kbps": 1183.17,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.09
+    },
+    {
+      "t_s": 280,
+      "bitrate_promedio_kbps": 1182.92,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.06
+    },
+    {
+      "t_s": 281,
+      "bitrate_promedio_kbps": 1182.42,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.04
+    },
+    {
+      "t_s": 282,
+      "bitrate_promedio_kbps": 1181.93,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6.02
+    },
+    {
+      "t_s": 283,
+      "bitrate_promedio_kbps": 1180.98,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 6
+    },
+    {
+      "t_s": 284,
+      "bitrate_promedio_kbps": 1180.16,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 5.98
+    },
+    {
+      "t_s": 285,
+      "bitrate_promedio_kbps": 1179.66,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 5.96
+    },
+    {
+      "t_s": 286,
+      "bitrate_promedio_kbps": 1179.24,
+      "tasa_de_cambios_de_calidad": 28,
+      "estabilidad_del_flujo_cambios_por_min": 5.94
+    },
+    {
+      "t_s": 287,
+      "bitrate_promedio_kbps": 1178.82,
+      "tasa_de_cambios_de_calidad": 29,
+      "estabilidad_del_flujo_cambios_por_min": 6.13
+    },
+    {
+      "t_s": 288,
+      "bitrate_promedio_kbps": 1178.37,
+      "tasa_de_cambios_de_calidad": 29,
+      "estabilidad_del_flujo_cambios_por_min": 6.11
+    },
+    {
+      "t_s": 289,
+      "bitrate_promedio_kbps": 1177.4,
+      "tasa_de_cambios_de_calidad": 29,
+      "estabilidad_del_flujo_cambios_por_min": 6.08
+    },
+    {
+      "t_s": 290,
+      "bitrate_promedio_kbps": 1176.3,
+      "tasa_de_cambios_de_calidad": 29,
+      "estabilidad_del_flujo_cambios_por_min": 6.06
+    },
+    {
+      "t_s": 291,
+      "bitrate_promedio_kbps": 1175.4,
+      "tasa_de_cambios_de_calidad": 29,
+      "estabilidad_del_flujo_cambios_por_min": 6.04
+    },
+    {
+      "t_s": 292,
+      "bitrate_promedio_kbps": 1174.5,
+      "tasa_de_cambios_de_calidad": 29,
+      "estabilidad_del_flujo_cambios_por_min": 6.02
+    },
+    {
+      "t_s": 293,
+      "bitrate_promedio_kbps": 1173.85,
+      "tasa_de_cambios_de_calidad": 30,
+      "estabilidad_del_flujo_cambios_por_min": 6.21
+    },
+    {
+      "t_s": 294,
+      "bitrate_promedio_kbps": 1173.3,
+      "tasa_de_cambios_de_calidad": 30,
+      "estabilidad_del_flujo_cambios_por_min": 6.19
+    },
+    {
+      "t_s": 295,
+      "bitrate_promedio_kbps": 1172.8,
+      "tasa_de_cambios_de_calidad": 30,
+      "estabilidad_del_flujo_cambios_por_min": 6.16
+    },
+    {
+      "t_s": 296,
+      "bitrate_promedio_kbps": 1172.33,
+      "tasa_de_cambios_de_calidad": 30,
+      "estabilidad_del_flujo_cambios_por_min": 6.14
+    },
+    {
+      "t_s": 297,
+      "bitrate_promedio_kbps": 1171.86,
+      "tasa_de_cambios_de_calidad": 30,
+      "estabilidad_del_flujo_cambios_por_min": 6.12
+    },
+    {
+      "t_s": 298,
+      "bitrate_promedio_kbps": 1171.33,
+      "tasa_de_cambios_de_calidad": 30,
+      "estabilidad_del_flujo_cambios_por_min": 6.1
+    },
+    {
+      "t_s": 299,
+      "bitrate_promedio_kbps": 1170.88,
+      "tasa_de_cambios_de_calidad": 30,
+      "estabilidad_del_flujo_cambios_por_min": 6.08
+    },
+    {
+      "t_s": 300,
+      "bitrate_promedio_kbps": 1170.45,
+      "tasa_de_cambios_de_calidad": 30,
+      "estabilidad_del_flujo_cambios_por_min": 6.06
+    },
+    {
+      "t_s": 301,
+      "bitrate_promedio_kbps": 1170.09,
+      "tasa_de_cambios_de_calidad": 30,
+      "estabilidad_del_flujo_cambios_por_min": 6.04
+    },
+    {
+      "t_s": 302,
+      "bitrate_promedio_kbps": 1169.75,
+      "tasa_de_cambios_de_calidad": 30,
+      "estabilidad_del_flujo_cambios_por_min": 6.02
+    },
+    {
+      "t_s": 303,
+      "bitrate_promedio_kbps": 1169.48,
+      "tasa_de_cambios_de_calidad": 30,
+      "estabilidad_del_flujo_cambios_por_min": 6
+    }
+  ]
+}
